@@ -1,10 +1,21 @@
 use bevy::prelude::*;
 
+// debug用
+use bevy::remote::{http::RemoteHttpPlugin, RemotePlugin}; // Bevy Inspector
+
+// fn main
 fn main() {
-    App::new()
-        .add_plugins(DefaultPlugins)
-        .add_systems(Startup, setup)
-        .run();
+    let mut app = App::new();
+
+    // debug
+    app
+    .add_plugins(RemotePlugin::default()) // for Bevy Inspector
+    .add_plugins(RemoteHttpPlugin::default()); // for Bevy Inspector
+
+    app
+    .add_plugins(DefaultPlugins)
+    .add_systems(Startup, setup)
+    .run();
 }
 
 // セットアップ関数.

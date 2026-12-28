@@ -4,10 +4,28 @@ version = "0.1.0"
 edition = "2024"
 
 [dependencies]
-bevy = {version = "0.20"}
+bevy = {version = "0.20" , default-features = false, features = ["2d", "trace", "bevy_remote"]}
+
 
 [profile.dev]
-opt-level = 1
+opt-level = 0
+debug = "line-tables-only"
+incremental = true
 
 [profile.dev.package."*"]
-opt-level = 3
+opt-level = 0
+debug = "line-tables-only"
+incremental = true
+
+[profile.debug]
+opt-level = 0
+debug = "line-tables-only"
+incremental = true
+
+[profile.debug.package."*"]
+opt-level = 0
+debug = "line-tables-only"
+incremental = true
+
+
+
