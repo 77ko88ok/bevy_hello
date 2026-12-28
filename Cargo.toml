@@ -5,7 +5,7 @@ edition = "2024"
 
 [dependencies]
 bevy = {version = "0.20" , default-features = false, features = ["2d", "trace", "bevy_remote"]}
-bevy-inspector-egui = {version = "0.38"}
+bevy-inspector-egui = {version = "0.38", optional = true}
 
 
 [profile.dev]
@@ -28,5 +28,13 @@ opt-level = 0
 debug = "line-tables-only"
 incremental = true
 
-
+[features]
+default = ["dev"]
+dev = [
+    #"bevy/bevy_dev_tools",
+]
+debug = [
+    "dep:bevy-inspector-egui",
+    #"bevy/dynamic_linking"
+]
 

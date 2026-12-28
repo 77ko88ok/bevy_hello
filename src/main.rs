@@ -11,13 +11,17 @@ fn main() {
     // 1. まず DefaultPlugins を追加。
     //    Assets<Shader>, Assets<Image>, AssetServer などはここで登録される。
     //    これを先にしないと EguiPlugin の初期化で "Assets<Shader> does not exist" とパニックする。
+    #[cfg(not(feature = "debug"))]
     app.add_plugins(DefaultPlugins);
 
     // 2. デバッグ用プラグインは DefaultPlugins の「後」に追加する。
-    app.add_plugins(RemotePlugin::default())          // Bevy Inspector (VS Code 拡張機能) 用サーバー
-        .add_plugins(RemoteHttpPlugin::default())
-        .add_plugins(EguiPlugin::default())
-        .add_plugins(WorldInspectorPlugin::default());
+    #[cfg(feature = "debug")]
+    app
+    .add_plugins(DefaultPlugins)
+    .add_plugins(RemotePlugin::default())          // Bevy Inspector (VS Code 拡張機能) 用サーバー
+    .add_plugins(RemoteHttpPlugin::default())
+    .add_plugins(EguiPlugin::default())
+    .add_plugins(WorldInspectorPlugin::default());
 
     app.add_systems(Startup, setup)
         .run();
