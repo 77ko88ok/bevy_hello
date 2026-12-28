@@ -5,6 +5,7 @@ edition = "2024"
 
 [dependencies]
 bevy = {version = "0.20" , default-features = false, features = ["2d", "trace", "bevy_remote"]}
+bevy-inspector-egui = {version = "0.38"}
 
 
 [profile.dev]

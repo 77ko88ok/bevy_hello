@@ -3,6 +3,8 @@ use bevy::prelude::*;
 // debug用
 use bevy::remote::{http::RemoteHttpPlugin, RemotePlugin}; // Bevy Inspector
 
+use bevy_inspector_egui::{bevy_egui::EguiPlugin, quick::WorldInspectorPlugin};
+
 // fn main
 fn main() {
     let mut app = App::new();
@@ -10,7 +12,9 @@ fn main() {
     // debug
     app
     .add_plugins(RemotePlugin::default()) // for Bevy Inspector
-    .add_plugins(RemoteHttpPlugin::default()); // for Bevy Inspector
+    .add_plugins(RemoteHttpPlugin::default()) // for Bevy Inspector
+    .add_plugins(EguiPlugin::default())
+    .add_plugins(WorldInspectorPlugin::default());
 
     app
     .add_plugins(DefaultPlugins)
