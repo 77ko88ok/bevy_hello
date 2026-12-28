@@ -1,25 +1,26 @@
 use bevy::prelude::*;
 
 // debug用
-use bevy::remote::{http::RemoteHttpPlugin, RemotePlugin}; // Bevy Inspector
+use bevy::remote::{http::RemoteHttpPlugin, RemotePlugin}; // Bevy Inspector (VS Code 拡張機能) 用
 
 use bevy_inspector_egui::{bevy_egui::EguiPlugin, quick::WorldInspectorPlugin};
 
-// fn main
 fn main() {
     let mut app = App::new();
 
-    // debug
-    app
-    .add_plugins(RemotePlugin::default()) // for Bevy Inspector
-    .add_plugins(RemoteHttpPlugin::default()) // for Bevy Inspector
-    .add_plugins(EguiPlugin::default())
-    .add_plugins(WorldInspectorPlugin::default());
+    // 1. まず DefaultPlugins を追加。
+    //    Assets<Shader>, Assets<Image>, AssetServer などはここで登録される。
+    //    これを先にしないと EguiPlugin の初期化で "Assets<Shader> does not exist" とパニックする。
+    app.add_plugins(DefaultPlugins);
 
-    app
-    .add_plugins(DefaultPlugins)
-    .add_systems(Startup, setup)
-    .run();
+    // 2. デバッグ用プラグインは DefaultPlugins の「後」に追加する。
+    app.add_plugins(RemotePlugin::default())          // Bevy Inspector (VS Code 拡張機能) 用サーバー
+        .add_plugins(RemoteHttpPlugin::default())
+        .add_plugins(EguiPlugin::default())
+        .add_plugins(WorldInspectorPlugin::default());
+
+    app.add_systems(Startup, setup)
+        .run();
 }
 
 // セットアップ関数.
@@ -27,7 +28,7 @@ fn setup(mut commands: Commands, asset_server: Res<AssetServer>) {
     // カメラの追加 (描画に必要).
     commands.spawn(Camera2d);
 
-    // 画像の読み込み.
+    // 画像の読み込み. assets/images/papa.png が存在している必要があります.
     let image = asset_server.load("images/papa.png");
 
     // 画像を表示するスプライトを作成.
